@@ -186,8 +186,14 @@ FRAPPE_SITE=apmatch.local AP_RUN_LABEL=demo ./env/bin/python - < <repo>/infra/ru
    ```
    Now, as AP Manager, click **Override** on that invoice.
 
-   **Expected:** *"Maker-checker: ap.manager@realtech.example captured this invoice and
-   cannot approve the override on it. A different user at L2 must decide."*
+**Verified** over HTTP against `frappe.model.workflow.apply_workflow` — the same endpoint
+the Desk button calls:
+
+| Actor | Action | Result |
+|---|---|---|
+| AP Manager, who captured it | Override | **REFUSED** — *"Maker-checker: ap.manager@realtech.example captured this invoice and cannot approve the override on it. A different user at L2 must decide."* |
+| AP Analyst (no authority at any level) | Override | **REFUSED** |
+| AP Manager, a different user than the capturer | Override | **OK** → `Released`, First Approver set |
 
 ### Test 7 — L5 needs two different people, in any order
 
@@ -199,8 +205,19 @@ FRAPPE_SITE=apmatch.local AP_RUN_LABEL=demo ./env/bin/python - < <repo>/infra/ru
    even if one person holds both roles."*
 4. Log in as **VP Procurement** → click **Approve**. **Now** it goes to **Released**, with
    both First Approver and Second Approver filled in.
-5. Reverse the order on a fresh run (VP first, then Controller) — same result. Order does
-   not matter.
+5. Reverse the order on a fresh run (VP first, then Controller) — same result.
+
+**Verified** over HTTP, both orders:
+
+| Sequence | Result |
+|---|---|
+| Controller → Approve | `Pending Second Approval`, first = controller |
+| Controller → Approve **again** | **REFUSED** — *"…has already approved this invoice. L5 requires two different people, even if one person holds both roles."* |
+| VP Procurement → Approve | `Released`, first = controller, second = vp |
+| *(reset)* VP → Approve | `Pending Second Approval`, first = vp |
+| Controller → Approve | `Released`, first = vp, second = controller |
+
+**Order does not matter, and one person cannot satisfy both halves.**
 
 ### Test 8 — the duplicate guard, both outcomes
 
@@ -300,6 +317,33 @@ FRAPPE_SITE=apmatch.local AP_RUN_LABEL=demo ./env/bin/python - < <repo>/infra/ru
    rung up and **Escalation Count** is 1.
 4. `/app/ap-decision-log` holds an **sla_expired_escalation** entry naming the new owner
    role. It did not silently release, silently reject, or sit there unowned.
+
+**Verified end-to-end** with a 60s demo SLA on INV-8807 (a rate-card breach at L4), left
+undecided. The complete audit trail for that intake afterwards:
+
+```
+captured                 actor_type=system  Administrator            -> Draft
+workflow_transition      actor_type=system  Administrator            -> Matching
+workflow_transition      actor_type=system  Administrator            -> Parked
+match_computed           actor_type=system  Administrator            -> Parked
+adjudicated              actor_type=agent   adjudicator:gpt-4o-mini
+sla_expired_escalation   actor_type=system  temporal-sla-timer
+```
+
+Intake afterwards: `state=Parked  level=L5  escalations=1  owner=Controller, VP Procurement`
+
+Rationale recorded on the escalation entry:
+*"The exception SLA expired at L4 with no decision. Escalated to L5, owned by Controller,
+VP Procurement. The invoice remains parked."*
+
+Note the actor types: engine-driven moves are `system`, agent work is `agent`, and the
+timer escalation is attributed to `temporal-sla-timer` — not to whichever human happened
+to be logged in. The outbox held **0 rows**, because no human had decided anything yet.
+
+> **If you change app code, restart the Temporal worker.** It imports the app at startup,
+> so a running worker keeps executing the old code. This bit me during verification: the
+> engine transitions were still being logged as `actor_type=human` until the worker was
+> restarted.
 
 ### Test 14 — durability
 
