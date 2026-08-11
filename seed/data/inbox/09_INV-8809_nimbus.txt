@@ -1,0 +1,26 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-06-04 09:40  Channel: supplier portal upload
+Attachment: nimbus_8809.pdf  ->  OCR text dump below
+=================================================================
+
+                    NIMBUS CONSULTING LLC
+                 1400 Marina Blvd, San Francisco CA
+
+INVOICE
+
+Invoice No     : INV-8809
+Invoice Date   : 2026-06-04
+Currency       : USD
+Bill To        : RealTech Corporation Inc.
+Your PO Ref    : AP-PO-2231
+
+-----------------------------------------------------------------
+ Description                          Qty     Rate      Amount
+-----------------------------------------------------------------
+ Senior Engineer - subcontracted
+ hours, May rounding true-up      80.00    125.20    10,016.00
+-----------------------------------------------------------------
+                                     TOTAL DUE       USD 10,016.00
+
+Note: 0.20/hr differential covers a payroll-tax rounding on our
+side. Trivial amount, please pass through.

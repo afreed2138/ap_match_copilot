@@ -1,0 +1,87 @@
+{
+  "_doc": "Subcontractor Rate Card rows. Load these into your own doctype. The card is keyed on supplier x role x level x geo x effective-window, and exactly ONE Active row may resolve for a key on any given date - that no-overlap rule is the control, and it is your job to enforce it server-side.",
+  "_rules": {
+    "authority": "On a contracted line the card, not the PO, is authoritative on rate. The billed rate must equal the carded cost_rate on the invoice bill date.",
+    "tolerance": "0% - any deviation parks as a contract-rate breach.",
+    "no_active_card": "A contracted line with no Active card for its key parks as a contract-rate exception routed to the Buyer. It NEVER auto-passes.",
+    "rate_change": "Never edit a live rate. Supersede it: set the old row to Superseded and add a new Active row from the next effective date.",
+    "permlevel": "cost_rate sits at permlevel 1 - not everyone who can read the card may read the rate.",
+    "gl": "The card writes no GL. It only supplies the rate the fourth match leg verifies against."
+  },
+
+  "rows": [
+    {
+      "supplier": "Nimbus Consulting LLC",
+      "item_code": "SVC-ENG-OFF-SR",
+      "role": "Engineer",
+      "level": "Senior",
+      "geo": "United States",
+      "cost_rate": 125.00,
+      "currency": "USD",
+      "uom": "Hour",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "status": "Active"
+    },
+    {
+      "supplier": "Bluewave Infotech Pvt Ltd",
+      "item_code": "SVC-QA-NEAR-MID",
+      "role": "QA Analyst",
+      "level": "Mid",
+      "geo": "India",
+      "cost_rate": 45.00,
+      "currency": "USD",
+      "uom": "Hour",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-03-31",
+      "status": "Superseded"
+    },
+    {
+      "supplier": "Bluewave Infotech Pvt Ltd",
+      "item_code": "SVC-QA-NEAR-MID",
+      "role": "QA Analyst",
+      "level": "Mid",
+      "geo": "India",
+      "cost_rate": 48.00,
+      "currency": "USD",
+      "uom": "Hour",
+      "effective_from": "2026-04-01",
+      "effective_to": "2026-12-31",
+      "status": "Active",
+      "_why": "The PO was raised in the old rate world at 45.00. An invoice dated on or after 1 April must verify against 48.00. The card wins, so a line billed at the PO rate is still a breach."
+    },
+    {
+      "supplier": "Vertex Digital Partners",
+      "item_code": "SVC-MIGRATION-SR",
+      "role": "Migration Engineer",
+      "level": "Senior",
+      "geo": "United States",
+      "cost_rate": 125.00,
+      "currency": "USD",
+      "uom": "Hour",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "status": "Active"
+    }
+  ],
+
+  "_deliberately_absent": [
+    "Northwind Managed Services - non-carded standard service, 3-way match only.",
+    "Orion Cloud Labs - non-carded consumable service, 3-way match only."
+  ],
+
+  "_overlap_test": {
+    "_doc": "Do NOT load this row with the others. Try to insert it AFTER the rows above are in, and prove your no-overlap guard rejects it with a clear validation error. Show this in the video.",
+    "supplier": "Nimbus Consulting LLC",
+    "item_code": "SVC-ENG-OFF-SR",
+    "role": "Engineer",
+    "level": "Senior",
+    "geo": "United States",
+    "cost_rate": 140.00,
+    "currency": "USD",
+    "uom": "Hour",
+    "effective_from": "2026-03-01",
+    "effective_to": "2026-12-31",
+    "status": "Active"
+  }
+}

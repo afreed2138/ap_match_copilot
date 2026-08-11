@@ -1,0 +1,26 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-28 16:22  Channel: supplier portal upload
+Attachment: nimbus_88O1.pdf  ->  OCR text dump below
+=================================================================
+
+                    NIMBUS CONSULTING LLC
+                 1400 Marina Blvd, San Francisco CA
+
+INVOICE
+
+Invoice No     : INV-88O1
+Invoice Date   : 2026-05-28
+Terms          : Net 30
+Currency       : USD
+Bill To        : RealTech Corporation Inc.
+Your PO Ref    : AP-PO-2231
+
+-----------------------------------------------------------------
+ Description                          Qty     Rate      Amount
+-----------------------------------------------------------------
+ Senior Engineer - subcontracted
+ delivery hours, late May true-up  80.00   125.00   10,000.00
+-----------------------------------------------------------------
+                                     TOTAL DUE       USD 10,000.00
+
+Note: separate engagement true-up, not the May retainer bill.

@@ -1,0 +1,20 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-27 13:47  Channel: EDI feed
+Document: ORION-INV-8804  ->  flattened text
+=================================================================
+
+ORION CLOUD LABS
+Invoice        INV-8804
+Invoice Date   2026-05-27
+Currency       USD
+Sold To        RealTech Corporation Inc.
+Purchase Order AP-PO-2234
+
+ITEM  L1 Support Analyst - managed support hours, June 2026
+QTY   200.00 Hour
+RATE  30.00
+AMT   6,000.00
+
+TOTAL USD 6,000.00
+
+Advance billing for the June support window.

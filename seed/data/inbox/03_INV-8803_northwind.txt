@@ -1,0 +1,18 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-27 08:30  Channel: ap-inbox@realtech.example
+Attachment: NW-Aug-8803.pdf  ->  OCR text dump below
+=================================================================
+
+  NORTHWIND MANAGED SERVICES        Invoice # INV-8803
+  221 Wacker Drive, Chicago IL      Date      2026-05-27
+                                    Currency  USD
+  Customer : RealTech Corporation Inc.
+  PO       : AP-PO-2233
+
+  Line 1  DevOps Engineer - managed service, full PO block
+          Hours 160.00  @  95.00 / hr           15,200.00
+
+          Invoice total                     USD 15,200.00
+
+  Billing the full engagement up front as agreed verbally with
+  the delivery lead.

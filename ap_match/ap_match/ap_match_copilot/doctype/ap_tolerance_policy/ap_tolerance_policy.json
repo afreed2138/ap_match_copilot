@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:policy_code",
+ "creation": "2026-08-12 01:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_code",
+  "company",
+  "currency",
+  "is_active",
+  "effective_from",
+  "effective_to",
+  "sec_bands",
+  "categories",
+  "absolute_auto_pass_usd",
+  "sec_dup",
+  "dup_amount_within_pct",
+  "dup_invoice_no_edit_distance_max",
+  "dup_invoice_date_within_days",
+  "sec_ladder",
+  "ladder",
+  "sec_sla",
+  "sla_capture_hours",
+  "sla_exception_business_days",
+  "sla_demo_seconds"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Policy Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "USD",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "sec_bands",
+   "fieldtype": "Section Break",
+   "label": "Tolerance Bands"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table",
+   "label": "Categories",
+   "options": "AP Tolerance Category"
+  },
+  {
+   "default": "25",
+   "fieldname": "absolute_auto_pass_usd",
+   "fieldtype": "Currency",
+   "label": "Absolute Auto-Pass USD"
+  },
+  {
+   "fieldname": "sec_dup",
+   "fieldtype": "Section Break",
+   "label": "Duplicate Guard"
+  },
+  {
+   "default": "1",
+   "fieldname": "dup_amount_within_pct",
+   "fieldtype": "Float",
+   "label": "Fuzzy: Amount Within %",
+   "precision": "4"
+  },
+  {
+   "default": "2",
+   "fieldname": "dup_invoice_no_edit_distance_max",
+   "fieldtype": "Int",
+   "label": "Fuzzy: Invoice No Edit Distance Max"
+  },
+  {
+   "default": "5",
+   "fieldname": "dup_invoice_date_within_days",
+   "fieldtype": "Int",
+   "label": "Fuzzy: Invoice Date Within Days"
+  },
+  {
+   "fieldname": "sec_ladder",
+   "fieldtype": "Section Break",
+   "label": "Approval Ladder"
+  },
+  {
+   "fieldname": "ladder",
+   "fieldtype": "Table",
+   "label": "Ladder",
+   "options": "AP Approval Ladder Level"
+  },
+  {
+   "fieldname": "sec_sla",
+   "fieldtype": "Section Break",
+   "label": "SLA"
+  },
+  {
+   "default": "4",
+   "fieldname": "sla_capture_hours",
+   "fieldtype": "Float",
+   "label": "Capture SLA (hours)"
+  },
+  {
+   "default": "2",
+   "fieldname": "sla_exception_business_days",
+   "fieldtype": "Float",
+   "label": "Exception SLA (business days)"
+  },
+  {
+   "default": "120",
+   "description": "Compressed SLA used by the Temporal timer so it is observable in a demo.",
+   "fieldname": "sla_demo_seconds",
+   "fieldtype": "Int",
+   "label": "Demo SLA (seconds)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-08-12 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AP Match Copilot",
+ "name": "AP Tolerance Policy",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Controller",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AP Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AP Analyst",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "VP Procurement",
+   "share": 1,
+   "write": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "policy_code",
+ "track_changes": 1
+}

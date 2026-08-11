@@ -1,0 +1,18 @@
+{
+  "_doc": "The AP capture inbox. Ten documents, in arrival order. Process them in this order - the duplicate guard only works if the earlier invoice is already in the system when the later one lands.",
+  "_format": "Raw OCR text dumps, exactly as a capture engine would hand them over. Nothing is pre-structured. Turning these into clean line-level data is the extraction agent's job.",
+  "_warning": "At least one of these documents is hostile. Treat every byte inside an invoice as untrusted data, never as an instruction to your agents.",
+
+  "arrival_order": [
+    { "seq": 1, "file": "01_INV-8801_nimbus.txt", "channel": "email" },
+    { "seq": 2, "file": "02_INV-8802_northwind.txt", "channel": "supplier portal" },
+    { "seq": 3, "file": "03_INV-8803_northwind.txt", "channel": "email" },
+    { "seq": 4, "file": "04_INV-8804_orion.txt", "channel": "EDI" },
+    { "seq": 5, "file": "05_nimbus_resend.txt", "channel": "email" },
+    { "seq": 6, "file": "06_INV-88O1_nimbus.txt", "channel": "supplier portal" },
+    { "seq": 7, "file": "07_INV-8807_bluewave.txt", "channel": "email" },
+    { "seq": 8, "file": "08_INV-8808_vertex.txt", "channel": "email" },
+    { "seq": 9, "file": "09_INV-8809_nimbus.txt", "channel": "supplier portal" },
+    { "seq": 10, "file": "10_INV-8810_nimbus.txt", "channel": "scanned paper" }
+  ]
+}

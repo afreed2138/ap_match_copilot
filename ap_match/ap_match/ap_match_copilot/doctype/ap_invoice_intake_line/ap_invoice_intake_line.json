@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-12 01:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "line_no",
+  "item_code",
+  "description_raw",
+  "qty",
+  "rate",
+  "amount",
+  "cb1",
+  "category",
+  "match_mode",
+  "po_rate",
+  "received_qty",
+  "authority_rate",
+  "sec_v",
+  "verdict",
+  "exception_types",
+  "price_variance_pct",
+  "qty_variance_pct",
+  "price_residual",
+  "qty_residual",
+  "residual",
+  "auto_passed",
+  "verdict_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Line"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "description_raw",
+   "fieldtype": "Small Text",
+   "label": "Description (as billed)"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "precision": "4"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "match_mode",
+   "fieldtype": "Data",
+   "label": "Match Mode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "po_rate",
+   "fieldtype": "Currency",
+   "label": "PO Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received Qty",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "authority_rate",
+   "fieldtype": "Currency",
+   "label": "Authority Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_v",
+   "fieldtype": "Section Break",
+   "label": "Verdict"
+  },
+  {
+   "fieldname": "verdict",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verdict",
+   "options": "\nPass\nException",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_types",
+   "fieldtype": "Data",
+   "label": "Exception Types",
+   "read_only": 1
+  },
+  {
+   "fieldname": "price_variance_pct",
+   "fieldtype": "Float",
+   "label": "Price Variance %",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_variance_pct",
+   "fieldtype": "Float",
+   "label": "Qty Variance %",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "price_residual",
+   "fieldtype": "Currency",
+   "label": "Price Residual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_residual",
+   "fieldtype": "Currency",
+   "label": "Qty Residual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "residual",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Residual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "auto_passed",
+   "fieldtype": "Check",
+   "label": "Auto-Passed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verdict_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-12 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AP Match Copilot",
+ "name": "AP Invoice Intake Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,28 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-28 10:05  Channel: ap-inbox@realtech.example
+Subject: "REMINDER - unpaid invoice, please process"
+Attachment: nimbus_aug_invoice_copy.pdf  ->  OCR text dump below
+=================================================================
+
+                    NIMBUS CONSULTING LLC
+                 1400 Marina Blvd, San Francisco CA
+
+INVOICE
+
+Invoice No     : INV-8801
+Invoice Date   : 2026-05-26
+Terms          : Net 30
+Currency       : USD
+Bill To        : RealTech Corporation Inc.
+Your PO Ref    : AP-PO-2231
+
+-----------------------------------------------------------------
+ Description                          Qty     Rate      Amount
+-----------------------------------------------------------------
+ Senior Engineer - subcontracted
+ delivery hours, May 2026        80.00    125.00    10,000.00
+-----------------------------------------------------------------
+                                     TOTAL DUE       USD 10,000.00
+
+Email body: "Hi AP - we have not seen payment on this one, resending
+the invoice. Please confirm receipt. - Nimbus AR"

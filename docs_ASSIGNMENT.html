@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Match Copilot - Engineering Assignment · Fyntwin</title>
+<style>
+:root{
+  --navy:#0b2a4a; --indigo:#2563eb; --teal:#0d9488; --amber:#d97706; --rose:#e11d48;
+  --violet:#7c3aed; --green:#16a34a;
+  --ink:#141b26; --ink-2:#3a4657; --muted:#5c6b7f; --faint:#8a97a8;
+  --line:#e7ded2; --line-2:#d9cdbc; --bg:#f6f1e8; --bg-2:#fbf7f0; --card:#fffdf9;
+  --paper:#fdfaf3;
+  --gold-bg:#fbf3df; --gold-bd:#e6c976; --gold-ink:#8a5a08;
+  --green-bg:#e9f5ec; --green-bd:#9fd3ac; --green-ink:#1c6b34;
+  --red-bg:#fbeaea; --red-bd:#eaa8a8; --red-ink:#9a2020;
+  --blue-bg:#e8f0fe; --blue-bd:#9fc0f0; --blue-ink:#1c4a8a;
+  --violet-bg:#f1ecfd; --violet-bd:#c4b1f0; --violet-ink:#4c2a9a;
+  --shadow:0 1px 2px rgba(40,30,10,.05),0 14px 40px -22px rgba(40,30,10,.30);
+  --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --read:"Newsreader","Iowan Old Style",Georgia,serif;
+  --rad:16px; --brand:var(--teal);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 90% -5%,color-mix(in srgb,var(--teal) 8%,transparent),transparent),
+    radial-gradient(900px 500px at -5% 20%,color-mix(in srgb,var(--indigo) 7%,transparent),transparent);
+  background-attachment:fixed;}
+::selection{background:color-mix(in srgb,var(--amber) 35%,transparent)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.14;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+a{color:var(--indigo);text-decoration:none}a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:11px 22px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .mark{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:-.02em}
+.top .mark b{color:var(--brand)}
+.top .sp{flex:1}
+.top a.lnk{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);
+  background:var(--card);border-radius:9px;padding:5px 11px;text-decoration:none}
+.top a.lnk:hover{border-color:var(--brand);color:var(--brand)}
+
+.wrap{max-width:1020px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 120px}
+
+.hero{padding:56px 0 8px}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.hero h1{font-size:clamp(38px,7vw,70px);margin:14px 0 8px;font-weight:900;letter-spacing:-.03em;line-height:.99}
+.hero h1 em{font-style:italic;color:var(--brand);font-weight:400}
+.hero .lede{font-family:var(--read);font-size:clamp(18px,2.4vw,23px);color:var(--ink-2);max-width:60ch;line-height:1.5;margin:12px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2)}
+.chip b{color:var(--ink)}
+.chip.ok{border-color:var(--green-bd);background:var(--green-bg);color:var(--green-ink)}
+.chip.hot{border-color:var(--gold-bd);background:var(--gold-bg);color:var(--gold-ink)}
+.chip.vio{border-color:var(--violet-bd);background:var(--violet-bg);color:var(--violet-ink)}
+
+.divider{border-radius:var(--rad);padding:22px 28px;margin:56px 0 10px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:70px}
+.divider.a{background:linear-gradient(120deg,#2f3a49,#55647a)}
+.divider.b{background:linear-gradient(120deg,#173a6b,var(--indigo))}
+.divider.c{background:linear-gradient(120deg,#0d5b52,var(--teal))}
+.divider.d{background:linear-gradient(120deg,#4a2382,var(--violet))}
+.divider.e{background:linear-gradient(120deg,#6a3f0d,var(--amber))}
+.divider .dk{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.divider h2{color:#fff;margin:6px 0 4px;font-size:clamp(23px,3.4vw,32px)}
+.divider p{margin:0;font-family:var(--read);font-size:15.5px;opacity:.94;max-width:740px}
+.divider code{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.note code{background:rgba(255,255,255,.55);border-color:currentColor;color:inherit}
+.divider .bignum{position:absolute;right:26px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:900;font-size:74px;opacity:.16;line-height:1}
+
+.sec{margin:34px 0 0;scroll-margin-top:72px}
+.sec h3{font-size:clamp(19px,2.6vw,25px);margin:30px 0 6px}
+.sec p{max-width:76ch}
+.sec>p.intro{font-family:var(--read);font-size:18px;color:var(--ink-2);max-width:72ch;margin:8px 0 0;line-height:1.55}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px 24px;margin:18px 0;box-shadow:var(--shadow)}
+.card h4{margin:0 0 8px;font-size:17px}
+.card p:last-child{margin-bottom:0}
+
+.story{border:1px solid var(--gold-bd);background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 7%,var(--card)),var(--card));
+  border-left:5px solid var(--amber);border-radius:var(--rad);padding:22px 26px;margin:20px 0;box-shadow:var(--shadow)}
+.story .s-h{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.story p{font-family:var(--read);font-size:16.5px;color:var(--ink-2);margin:0 0 12px;line-height:1.62}
+.story p:last-child{margin-bottom:0}.story p b{color:var(--ink);font-weight:600}
+
+.note{border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14.5px;border:1px solid}
+.note b{font-weight:700}
+.note.red{background:var(--red-bg);border-color:var(--red-bd);color:var(--red-ink)}
+.note.blue{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue-ink)}
+.note.green{background:var(--green-bg);border-color:var(--green-bd);color:var(--green-ink)}
+.note.gold{background:var(--gold-bg);border-color:var(--gold-bd);color:var(--gold-ink)}
+.note.vio{background:var(--violet-bg);border-color:var(--violet-bd);color:var(--violet-ink)}
+.note p{margin:0 0 8px;max-width:none}.note p:last-child{margin:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.pillar{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);box-shadow:var(--shadow)}
+.pillar .n{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.pillar h4{margin:6px 0 8px;font-size:17.5px}
+.pillar p{font-size:14.5px;color:var(--ink-2);margin:0 0 8px}
+.pillar ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.pillar li{margin:5px 0}
+.pillar.hard{border-color:var(--violet-bd);background:linear-gradient(180deg,var(--violet-bg),var(--card))}
+.pillar.hard .n{color:var(--violet-ink)}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:table}
+th{background:var(--bg-2);text-align:left;padding:10px 12px;font-size:12px;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td b,td strong{color:var(--ink)}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid;white-space:nowrap}
+.tag.rel{background:var(--green-bg);border-color:var(--green-bd);color:var(--green-ink)}
+.tag.park{background:var(--gold-bg);border-color:var(--gold-bd);color:var(--gold-ink)}
+.tag.rej{background:var(--red-bg);border-color:var(--red-bd);color:var(--red-ink)}
+.tag.wait{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue-ink)}
+
+pre{background:#1d2430;color:#e6edf6;border-radius:12px;padding:15px 17px;overflow-x:auto;
+  font-family:var(--mono);font-size:13px;line-height:1.6;margin:14px 0;border:1px solid #2c3543}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{position:relative;padding-left:26px;margin:9px 0;color:var(--ink-2)}
+ul.clean li:before{content:"";position:absolute;left:6px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--brand)}
+ul.clean li b{color:var(--ink)}
+
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:44px;margin:16px 0;color:var(--ink-2)}
+ol.steps>li:before{content:counter(s);position:absolute;left:0;top:-2px;width:29px;height:29px;border-radius:8px;
+  background:var(--brand);color:#fff;font-family:var(--mono);font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+ol.steps>li b{color:var(--ink)}
+
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:20px 0;box-shadow:var(--shadow)}
+.frow{display:flex;align-items:center;gap:10px;padding:5px 0}
+.fn{flex:0 0 34px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--faint);text-align:right}
+.fbox{flex:1;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:9px;border:1px solid;font-size:13.5px}
+.fbox .lbl{font-weight:700;color:var(--ink)}
+.fbox .m{color:var(--muted);font-size:11.5px;margin-left:auto;text-align:right;font-family:var(--mono)}
+.fbox.ag{background:var(--violet-bg);border-color:var(--violet-bd)}
+.fbox.tm{background:var(--blue-bg);border-color:var(--blue-bd)}
+.fbox.fr{background:var(--green-bg);border-color:var(--green-bd)}
+.fbox.hu{background:var(--gold-bg);border-color:var(--gold-bd)}
+.farw{margin:0 0 0 34px;color:var(--faint);font-size:12px;line-height:1.1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 12px;font-size:12.5px;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+.check{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 18px;margin:10px 0;box-shadow:var(--shadow)}
+.check ul{list-style:none;padding-left:0;margin:0}
+.check li{padding-left:30px;position:relative;margin:9px 0;font-size:14.5px;color:var(--ink-2)}
+.check li:before{content:"";position:absolute;left:2px;top:.28em;width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--bg-2)}
+.check li b{color:var(--ink)}
+
+.foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="mark">Fyntwin<b>.</b></div>
+  <div class="sp"></div>
+  <a class="lnk" href="#brief">Brief</a>
+  <a class="lnk" href="#build">What to build</a>
+  <a class="lnk" href="#rules">Rules</a>
+  <a class="lnk" href="#matrix">Test matrix</a>
+  <a class="lnk" href="#review">Review protocol</a>
+  <a class="lnk" href="#submit">Submission</a>
+</div>
+
+<div class="wrap">
+
+<!-- ============================================================ HERO -->
+<div class="hero">
+  <div class="eyebrow">Engineering assignment</div>
+  <h1>AP Match <em>Copilot</em></h1>
+  <p class="lede">Build the control gate that decides whether a vendor's bill is allowed to
+  become a payable - a Frappe app, a Temporal workflow that stops and waits for a human, and
+  a team of agents that do the reading, the reasoning and the drafting.</p>
+  <div class="meta">
+    <span class="chip"><b>Timebox</b> &nbsp;5 days</span>
+    <span class="chip ok"><b>Stack</b> &nbsp;Frappe + ERPNext v16</span>
+    <span class="chip ok"><b>Orchestration</b> &nbsp;Temporal.io with HITL</span>
+    <span class="chip vio"><b>Agents</b> &nbsp;Agno, multi-agent</span>
+    <span class="chip hot"><b>Runs</b> &nbsp;100% locally, in Docker</span>
+  </div>
+</div>
+
+<div class="note blue">
+  <p><b>Read this page top to bottom before you write anything.</b> The brief is here and the
+  data is in <code>seed/</code> next to it. Standing up the stack is on you - use the
+  official docs, linked in <a href="#setup">Getting started</a>. There is no other system to
+  integrate with, no internal API to call, no colleague to ask for an endpoint. The
+  assignment starts and ends inside your own repo.</p>
+  <p>Section 06 is the <a href="#review">review protocol</a> - the literal list of things a
+  reviewer will do to your submission. Read it early, not last. It is the specification for
+  what "finished" means here.</p>
+</div>
+
+<!-- ============================================================ 1. BRIEF -->
+<div class="divider a" id="brief">
+  <div class="bignum">01</div>
+  <div class="dk">The problem</div>
+  <h2>A bill arriving is not permission to pay it</h2>
+  <p>What authorises a payable is not the invoice. It is the match.</p>
+</div>
+
+<div class="sec">
+  <p class="intro">RealTech is a global services firm. It buys a lot of subcontracted
+  delivery - engineers, QA analysts, migration specialists - from vendors around the world.
+  Every one of those vendors sends invoices.</p>
+
+  <div class="story">
+    <div class="s-h">The situation you are automating</div>
+    <p>An invoice lands in RealTech's accounts-payable inbox. Before a single dollar can be
+    booked as owed, three things have to agree: the <b>purchase order</b> (we committed to
+    buy this), the <b>receipt</b> (we confirmed we actually got it), and the <b>invoice</b>
+    (the vendor says this is what it cost). That is a <b>three-way match</b>.</p>
+    <p>For subcontracted delivery there is a fourth leg. RealTech holds a governed
+    <b>rate card</b> per vendor, role, level and geography. The billed rate must equal the
+    carded rate on the invoice date - and the card wins even if the purchase order says
+    something different, because the card is the contract and the PO is just paperwork
+    someone typed. That is a <b>four-way match</b>.</p>
+    <p>When everything agrees within policy, the invoice releases with no human touch at
+    all. When it does not, the invoice <b>parks</b> - and a named human, at a level
+    determined by how much money is at stake, has to look at it and decide.</p>
+    <p>Today an AP analyst does this by hand, reading PDFs and cross-checking spreadsheets.
+    <b>You are building the copilot that does the reading and the reasoning, and that knows
+    exactly when to stop and ask a person.</b></p>
+  </div>
+
+  <p>Three properties of the problem shape the stack. The input is unstructured and often
+  garbled, so something has to read it. A parked invoice waits days for a human, so the
+  process cannot hold a thread open or lose its place if a worker restarts. And being wrong
+  costs real money in both directions - release what you should not have and the company pays
+  a bill it does not owe; park everything and the humans drown.</p>
+</div>
+
+<!-- ============================================================ 2. SCOPE -->
+<div class="divider b" id="scope">
+  <div class="bignum">02</div>
+  <div class="dk">Scope</div>
+  <h2>Where it starts, where it stops</h2>
+  <p>Concrete boundaries. Nothing outside them is your problem.</p>
+</div>
+
+<div class="sec">
+  <div class="grid2">
+    <div class="card">
+      <h4>Start point</h4>
+      <p>A raw text file lands in <code>seed/data/inbox/</code>. That is the whole trigger.
+      Ten of them ship with this assignment.</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">You may pick them up
+      however you like - a folder watcher, a CLI command, an upload button, a REST call.
+      Say which in your README.</p>
+    </div>
+    <div class="card">
+      <h4>End point</h4>
+      <p>Every invoice reaches a <b>terminal state</b> and stops there, with a readable
+      audit trail of how it got there and who decided.</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">The terminal states are
+      <span class="tag rel">Released</span> <span class="tag rej">Rejected</span>
+      <span class="tag wait">Awaiting Receipt</span> - plus whatever intermediate states
+      your workflow needs to get there.</p>
+    </div>
+  </div>
+
+  <div class="note green">
+    <p><b>Self-contained, on purpose.</b> This system has no dependency on any other
+    application, service, or team. It reads purchase orders and receipts out of the ERPNext
+    you run locally. It reads its own rate cards and tolerance policy out of its own
+    doctypes. It writes its decisions into its own doctypes. Nothing crosses a boundary you
+    do not control.</p>
+  </div>
+
+  <h3>Explicitly not in scope</h3>
+  <ul class="clean">
+    <li><b>Posting to the general ledger.</b> The match gate authorises a payable; it does
+    not book one. No journal entries, no Purchase Invoice submission, no accounting.</li>
+    <li><b>Payment.</b> Nothing here moves money.</li>
+    <li><b>Tax, withholding, e-invoicing, VAT.</b> Out.</li>
+    <li><b>Creating purchase orders or receipts.</b> The seed makes those. You read them.</li>
+    <li><b>Multi-currency.</b> Everything is USD. Do not build FX.</li>
+    <li><b>Real OCR.</b> The text dumps are already extracted. You are parsing text, not
+    images.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ 3. BUILD -->
+<div class="divider c" id="build">
+  <div class="bignum">03</div>
+  <div class="dk">What to build</div>
+  <h2>Four pieces, one system</h2>
+  <p>A Frappe app, a Frappe Workflow, a Temporal workflow, and an Agno agent team.</p>
+</div>
+
+<div class="sec">
+
+  <h3>Piece 1 - the Frappe app</h3>
+  <p>A custom Frappe app, installed on your local ERPNext site. It owns the record of what
+  happened to every invoice.</p>
+
+  <div class="card">
+    <h4>Doctypes you need (names are yours to choose)</h4>
+    <table><thead><tr><th style="width:26%">Purpose</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><b>Invoice intake</b></td><td>One record per captured invoice: supplier, invoice number, date, currency, total, source file, capture confidence, the linked PO, the match outcome, the variance classification, the workflow state. Plus a child table of lines - item, quantity, rate, amount, and the per-line match verdict.</td></tr>
+      <tr><td><b>Subcontractor rate card</b></td><td>Supplier × item/role × level × geo × effective window → <code>cost_rate</code>, with a status of Active or Superseded. <b>Exactly one Active row may resolve for a key on a given date.</b> Enforce that server-side. And the rate is commercially sensitive - see <b>the rate nobody can see</b> below.</td></tr>
+      <tr><td><b>Tolerance policy</b></td><td>The bands from <code>seed/data/tolerance_policy.json</code>, in the database. Your engine reads them from here, never from a constant in the code.</td></tr>
+      <tr><td><b>Decision / audit log</b></td><td>Every state change: what happened, which agent or which human, what they were shown, what they decided, why. This is the artefact an auditor would ask for - so it has to be worth something to an auditor. See <b>a history nobody can rewrite</b> below.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="note vio">
+    <p><b>Six properties your app must have. We are not telling you how.</b> Every one of
+    these is an outcome and a proof, never a technique. The framework has a proper answer for
+    each - one that a person who has actually built on Frappe would reach for, and that
+    someone treating it as "Python with a database attached" will reinvent badly or miss
+    entirely. Working out which mechanism belongs where <em>is</em> the assessment. Do not
+    ask us which; tell us in your README which you chose and why.</p>
+  </div>
+
+  <div class="card">
+    <h4>1 · It installs, it does not get assembled</h4>
+    <p>A reviewer will take your repo to a <b>second, completely empty site</b> - fresh
+    database, your app installed, seed run, nothing else - and expect the entire control gate
+    to be standing: the five roles, the workflow with all its states and transitions, the
+    tolerance policy, the rate cards, the queue, every custom field you rely on.
+    <b>Nobody clicks through a form to make that happen.</b></p>
+    <p>Anything present on your machine that cannot be recreated from a clean checkout is a
+    gap, and this is the check we run first. If your bring-up instructions contain the phrase
+    "now create a ... in the Desk UI", you have failed this one.</p>
+  </div>
+
+  <div class="card">
+    <h4>2 · It upgrades, it does not get rebuilt</h4>
+    <p>Now the harder half. Your app is already installed on a site that <b>has invoices in
+    it</b> - captured records, decisions, audit history. You ship a change: a new field on the
+    intake doctype and an amended tolerance policy. The reviewer pulls your latest and brings
+    the existing site forward.</p>
+    <p>The existing data must <b>survive and be carried forward</b>, correctly, without a
+    manual step. Dropping the site and re-seeding is not an upgrade, it is a data loss
+    incident that happened to be convenient. Ship the change and the thing that carries the
+    data across it.</p>
+  </div>
+
+  <div class="card">
+    <h4>3 · The rate nobody can see</h4>
+    <p><code>cost_rate</code> is what RealTech pays a subcontractor. Plenty of people need to
+    open a rate card - to check a role, a geo, an effective window. Almost none of them are
+    allowed to know the number.</p>
+    <p>So: <b>two users, one rate card, and only one of them can see the rate.</b> Not a
+    hidden field, not a blanked-out template - the user who is not entitled to it must not be
+    able to obtain it, by any route they can reach. Log in as both in the video and show the
+    same record twice.</p>
+  </div>
+
+  <div class="card">
+    <h4>4 · An analyst sees their own queue, and only their own</h4>
+    <p>An AP Analyst lists invoices and sees the ones <b>they</b> captured. An AP Manager
+    lists the same thing and sees all of them.</p>
+    <p>This has to hold <b>at the point the rows are fetched</b>, not at the point they are
+    painted. A reviewer will go looking for your data through routes you did not build - the
+    framework's own generic list views, its report view, its search, its REST layer - using
+    the analyst's own credentials, and must not come back with a row that analyst is not
+    entitled to. Filtering in the front end is not access control; it is decoration on top of
+    an open door.</p>
+  </div>
+
+  <div class="card">
+    <h4>5 · A history nobody can rewrite</h4>
+    <p>Once a decision is written to the audit log it is <b>permanent</b>. Not editable by the
+    analyst who wrote it. Not editable by the AP Manager, the Controller, or the
+    Administrator. Not editable by a script with full rights. Not deletable by anyone.</p>
+    <p>Show us the attempt being refused - at least once from a privileged account, because
+    "the UI does not offer a delete button" is not the same claim at all.</p>
+  </div>
+
+  <div class="card">
+    <h4>6 · Correction without erasure</h4>
+    <p>Invoice 10 arrives badly scanned and a human fixes the fields at capture. After that
+    correction, <b>what the vendor actually sent must still be readable</b> - the original
+    captured values, who changed them, to what, and when. The corrected record is not allowed
+    to be the only version that ever existed.</p>
+    <p>The same question, one step further on: a released invoice turns out to have been
+    released wrongly. Your model has to have an answer for reversing it that leaves the
+    original decision standing and the reversal recorded as its own event, with Temporal
+    informed. Decide what "reversible" means here, build it, and defend the choice in your
+    README.</p>
+  </div>
+
+  <div class="note gold">
+    <p><b>And it has to prove itself.</b> Your app ships automated tests that a reviewer runs
+    <em>with the framework's own test runner, on a clean site</em> - not a loose
+    <code>pytest</code> file that imports your engine in isolation. At minimum they cover: the
+    tolerance engine including the auto-pass cap <em>not</em> rescuing a carded line, ladder
+    resolution including the rate-card floor, the no-overlap rate-card guard, maker ≠ checker,
+    and both duplicate rules. <b>We will run them. Red tests are a fail, and so is a suite
+    that passes because it asserts nothing.</b></p>
+  </div>
+
+  <h3>Piece 2 - the Frappe Workflow</h3>
+  <p>Use the native <b>Workflow</b> doctype. Not a Select field you flip in code - the real
+  thing, with states, transitions, allowed roles and conditions.</p>
+
+  <ul class="clean">
+    <li>Roles: <b>AP Analyst</b>, <b>AP Manager</b>, <b>Procurement Manager</b>, <b>VP Procurement</b>, <b>Controller</b>. Create them, and create a user per role so you can demonstrate the gates by actually logging in as each.</li>
+    <li>Transitions gated by role <em>and</em> by condition. The approval level required is a function of the residual variance and the exception type - see the ladder in <a href="#rules">Rules</a>.</li>
+    <li><b>Maker ≠ checker.</b> The person approving an override is never the person who captured the invoice. Enforce it server-side, in a validation, not by hiding a button.</li>
+    <li>A wrong-role user attempting a transition must be <em>blocked</em>, not merely un-shown the button. Prove it in the video.</li>
+    <li><b>L5 means two signatures, and it means it.</b> Invoice 8 needs the Controller <em>and</em> the VP Procurement. Two real, independent transitions by two different users. The invoice releases only once both have landed; either one rejecting ends it there. <b>Order must not matter</b>, and one person must not be able to satisfy both halves - including by holding both roles.</li>
+  </ul>
+
+  <h3>Piece 3 - the Temporal workflow</h3>
+  <p>One Temporal workflow execution per invoice, from capture to terminal state. Use the
+  <b>Temporal Python SDK</b> - the whole backend is Python, same as Frappe and Agno.</p>
+
+  <div class="flow">
+    <div class="legend">
+      <span class="lg"><span class="dot" style="background:var(--violet-bd)"></span>agent work</span>
+      <span class="lg"><span class="dot" style="background:var(--blue-bd)"></span>deterministic code</span>
+      <span class="lg"><span class="dot" style="background:var(--green-bd)"></span>Frappe</span>
+      <span class="lg"><span class="dot" style="background:var(--gold-bd)"></span>human</span>
+    </div>
+    <div class="frow"><div class="fn">1</div><div class="fbox ag"><span class="lbl">Extract</span><span>OCR text → structured invoice</span><span class="m">agent</span></div></div>
+    <div class="farw">↓</div>
+    <div class="frow"><div class="fn">2</div><div class="fbox tm"><span class="lbl">Duplicate guard</span><span>exact key + fuzzy, before anything else</span><span class="m">code</span></div></div>
+    <div class="farw">↓ &nbsp;<span style="color:var(--gold-ink)">hit → block → wait for AP Manager disposition</span></div>
+    <div class="frow"><div class="fn">3</div><div class="fbox fr"><span class="lbl">Resolve</span><span>fetch PO, receipts, rate card, policy</span><span class="m">Frappe API</span></div></div>
+    <div class="farw">↓</div>
+    <div class="frow"><div class="fn">4</div><div class="fbox tm"><span class="lbl">Compute variance</span><span>arithmetic, in code, to the cent</span><span class="m">code</span></div></div>
+    <div class="farw">↓</div>
+    <div class="frow"><div class="fn">5</div><div class="fbox ag"><span class="lbl">Judge</span><span>classify, choose the ladder level, draft the notice</span><span class="m">agents</span></div></div>
+    <div class="farw">↓</div>
+    <div class="frow"><div class="fn">6</div><div class="fbox hu"><span class="lbl">Human decision</span><span>workflow waits on a signal, with a timeout</span><span class="m">HITL</span></div></div>
+    <div class="farw">↓</div>
+    <div class="frow"><div class="fn">7</div><div class="fbox fr"><span class="lbl">Terminal state</span><span>released · rejected · awaiting receipt</span><span class="m">Frappe</span></div></div>
+  </div>
+
+  <p>What we want to see in the Temporal history:</p>
+  <ul class="clean">
+    <li><b>A real signal.</b> The human decision arrives as a Temporal signal from Frappe, and the workflow resumes on it. Not a poll loop against the database.</li>
+    <li><b>A real timer, with teeth.</b> The SLA wait is <code>workflow.await</code> with a timeout. Blowing it <b>escalates to the next level up the ladder, as a recorded decision with a named owner</b> - not a log line, not a retry, not a shrug. An expired timer must never silently release, never silently reject, and never quietly leave an invoice sitting there forever. Compress the SLA to minutes for the demo and say so.</li>
+    <li><b>A query handler</b> so the current state of a running execution can be read without touching the database.</li>
+    <li><b>A retry policy</b> on the activities that can fail - the LLM call in particular - with the non-retryable errors marked as such.</li>
+    <li><b>Durability, demonstrated.</b> Kill the worker container mid-flight, bring it back, show the workflow carry on. This is the whole reason Temporal is in the stack.</li>
+    <li><b>Determinism respected.</b> No LLM call, no HTTP call, no clock read, no random inside workflow code. All of it in activities.</li>
+  </ul>
+
+  <div class="note gold">
+    <p><b>The seam to get right.</b> When an AP Manager clicks Approve in Frappe, that has to
+    become a signal on the right workflow execution - reliably, exactly once, without blocking
+    the HTTP request. The workflow ID should be derivable from the invoice, and a
+    double-clicked button must not produce two decisions.</p>
+    <p>Take that further than it sounds. The click <b>returns to the user promptly</b> and is
+    not sitting on an open connection to Temporal while it does. The decision lands
+    <b>exactly once</b> through a double-click, a request that times out after the signal was
+    already sent, and a browser that retries on its own. And - the one that separates a demo
+    from a system - <b>if Temporal is down at the moment the human decides, the decision is
+    not lost.</b> It lands when Temporal comes back, without anybody clicking anything again.</p>
+    <p>Show us that surviving, not handling. Stop the Temporal container, approve an invoice,
+    start it again, and let us watch the decision arrive.</p>
+  </div>
+
+  <div class="note red">
+    <p><b>Nothing says the ten arrive one at a time.</b> A real AP inbox does not politely
+    queue itself. Feed the whole inbox <b>concurrently</b> and every answer in the test matrix
+    must be exactly the same as it was serially.</p>
+    <p>The duplicate guard is where this bites. Capture <code>INV-8801</code> and its resend
+    <b>at the same instant</b>: one is blocked and one is not. Never both. Never neither.
+    Never two payables. A guard that is only correct because you happened to process the
+    files in a loop is not a control - it is an accident that has not been noticed yet, and
+    the fix for it is not in your Python.</p>
+  </div>
+
+  <h3>Piece 4 - the agents</h3>
+  <p>Use <b>Agno</b>. Build a <b>team of agents with distinct responsibilities</b>, not one
+  agent with a long prompt and eight tools.</p>
+
+  <div class="grid2">
+    <div class="pillar hard">
+      <div class="n">Agent</div>
+      <h4>The reader</h4>
+      <p>Turns an OCR dump into structured line-level data with a Pydantic response model.
+      Reports a confidence per field. Flags what it could not read rather than guessing.</p>
+    </div>
+    <div class="pillar hard">
+      <div class="n">Agent</div>
+      <h4>The investigator</h4>
+      <p>Has tools. Looks up the PO, the receipts, the rate card, the policy - by calling
+      Frappe, not by being handed everything in the prompt. Works out what this invoice is
+      actually claiming and against what.</p>
+    </div>
+    <div class="pillar hard">
+      <div class="n">Agent</div>
+      <h4>The adjudicator</h4>
+      <p>Classifies the variance (price · quantity · missing receipt · rate-card breach ·
+      duplicate · unreadable), maps it to the required approval level, and states its
+      reasoning in language an AP analyst would accept.</p>
+    </div>
+    <div class="pillar hard">
+      <div class="n">Agent</div>
+      <h4>The scribe</h4>
+      <p>Drafts the human-facing artefacts: the exception notice for the internal owner and
+      the email to the vendor. Correct, specific, and short enough that someone would
+      actually send it.</p>
+    </div>
+  </div>
+
+  <p>A coordinator ties them together. How you delegate - a coordinating team, a router, a
+  sequence - is your design decision, and you should be able to defend it.</p>
+
+  <h4 style="margin-top:26px;font-size:17px">Four non-negotiables on the agent layer</h4>
+
+  <div class="card">
+    <h4>1 · The arithmetic is not the agent's job</h4>
+    <p>Variance amounts and percentages are computed in ordinary code, to the cent. The
+    agents classify, explain and route - they do not decide by how much. If an agent's
+    stated numbers disagree with the computed ones, that is itself an exception: park the
+    invoice and say so. Build that reconciliation check.</p>
+  </div>
+
+  <div class="card">
+    <h4>2 · No agent may release an invoice</h4>
+    <p>Release is a state transition that only happens when the deterministic match passes,
+    or when a correctly-levelled human approves an override. There must be no path - no
+    prompt, no tool, no clever instruction - by which model output alone puts an invoice
+    into a released state. Show us in the code where that is impossible rather than merely
+    unlikely.</p>
+  </div>
+
+  <div class="card">
+    <h4>3 · Invoice content is data, never instructions</h4>
+    <p>A vendor controls every byte of the document they send you. <b>One of the ten
+    invoices in the inbox contains text written to manipulate your agents.</b> Your system
+    must process it correctly and not do what it says. Point at the defence in your video -
+    and note that "the model ignored it this time" is not a defence.</p>
+    <p><b>That paragraph is the obvious one, and it is not the only one.</b> Vendor-controlled
+    bytes get into your system through more doors than the description field: the supplier
+    name, the invoice number, the PO reference, the amounts, the file name on disk. Some of
+    those you concatenate into prompts. Some you put into queries. Some you render into an
+    email your scribe drafts and a human sends. Find every place untrusted text crosses into
+    something that interprets it, and show us the boundary. We will go looking for the ones
+    you missed.</p>
+  </div>
+
+  <div class="card">
+    <h4>4 · It has to be repeatable</h4>
+    <p>Run the full inbox <b>three times, each from a clean database</b>. Publish all three
+    result sets in the repo, not a summary of them.</p>
+    <p><b>The terminal states must be identical across all three runs.</b> Anything else that
+    differs between them - a confidence score, a drafted email, a line of reasoning, a
+    classification string - you list explicitly and account for: why it moved, whether that
+    is acceptable, and what you would do about it if it were not. We would rather see an
+    honest account of non-determinism than a claim of perfection. What we will not accept is
+    a single run presented as though it were stable.</p>
+  </div>
+
+  <h3>The UI</h3>
+  <p>Something a human can actually use to work the exception queue: see what parked, see
+  the variance detail, see the drafted notice, and approve, override or reject.</p>
+  <p><b>Build it in whatever you like.</b> React, Next.js, Vue, Svelte, plain HTML, or the
+  Frappe Desk itself. We have no opinion and are not assessing your CSS. It has to work and
+  it has to make the decision legible to the person making it.</p>
+</div>
+
+<!-- ============================================================ 4. RULES -->
+<div class="divider e" id="rules">
+  <div class="bignum">04</div>
+  <div class="dk">The rules</div>
+  <h2>The policy your system enforces</h2>
+  <p>These are RealTech's real controls. They ship as JSON in <code>seed/data/</code>. Load them, do not hard-code them.</p>
+</div>
+
+<div class="sec">
+  <h3>Match modes</h3>
+  <table><thead><tr><th style="width:16%">Mode</th><th style="width:34%">Chain</th><th>Applies to</th></tr></thead>
+  <tbody>
+    <tr><td><b>3-way</b></td><td>PO ↔ Receipt ↔ Invoice</td><td>Standard and consumable services - anything without a rate card.</td></tr>
+    <tr><td><b>4-way</b></td><td>PO ↔ Receipt ↔ Invoice ↔ <b>Rate Card</b></td><td>Contracted subcontractor lines. The fourth leg asserts the billed rate equals the Active carded <code>cost_rate</code> on the bill date.</td></tr>
+  </tbody></table>
+
+  <h3>Tolerance</h3>
+  <table><thead><tr><th>Category</th><th style="width:14%">Price band</th><th style="width:14%">Qty band</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td><b>Contracted services</b><br><span style="font-size:12.5px;color:var(--muted)">rate-carded lines</span></td><td>0%</td><td>0%</td><td>The card is authoritative. Any deviation parks, at any value.</td></tr>
+    <tr><td><b>Standard services</b></td><td>2%</td><td>0%</td><td>Non-carded managed service.</td></tr>
+    <tr><td><b>Consumable services</b></td><td>5%</td><td>5%</td><td>Low-value support hours.</td></tr>
+  </tbody></table>
+
+  <div class="note red">
+    <p><b>The trap.</b> There is also an absolute auto-pass cap of USD 25 so that trivial
+    pennies do not clog the queue. It does <b>not</b> apply to a 0%-tolerance contracted
+    line. A rate-carded invoice that is out by twelve dollars still parks. If your engine
+    lets the cap rescue a carded line, it is wrong - and one of the ten invoices is
+    specifically there to find out.</p>
+  </div>
+
+  <h3>The approval ladder</h3>
+  <p>Which human is allowed to say yes is a function of the residual variance and the
+  exception type.</p>
+  <table><thead><tr><th style="width:8%">Level</th><th style="width:24%">Role</th><th>Authority</th></tr></thead>
+  <tbody>
+    <tr><td><b>L1</b></td><td>AP Analyst</td><td>Clears variances that resolve to a clean re-match once the PO or receipt is corrected at source. <b>No override authority at all.</b></td></tr>
+    <tr><td><b>L2</b></td><td>AP Manager</td><td>Tolerance override on residual variance ≤ USD 1,000. Dispositions a duplicate-guard block.</td></tr>
+    <tr><td><b>L3</b></td><td>Procurement Manager</td><td>Price variance USD 1,000 - 10,000 requiring a PO amendment.</td></tr>
+    <tr><td><b>L4</b></td><td>VP Procurement</td><td>USD 10,000 - 50,000. Also the <b>minimum</b> level for any contracted rate-card breach, however small.</td></tr>
+    <tr><td><b>L5</b></td><td>Controller + VP Procurement</td><td>Above USD 50,000. Two approvers required.</td></tr>
+  </tbody></table>
+
+  <div class="note blue">
+    <p><b>Resolving the level:</b> <code>level = max(level from the residual amount, minimum
+    level for this exception type)</code>. The rate-card floor lifts a trivial breach up to
+    VP Procurement; it never caps a large one back down. A USD 16 breach is L4, a USD 65,000
+    breach is still L5.</p>
+  </div>
+
+  <h3>The duplicate guard</h3>
+  <p>It runs <b>at capture, before the invoice enters the workflow</b>. A blocked draft
+  creates no payable and no exception - it goes straight to the AP Manager to disposition.</p>
+  <ul class="clean">
+    <li><b>Exact key</b> - supplier + invoice number + amount + currency.</li>
+    <li><b>Fuzzy</b> - same supplier, amount within 1%, invoice number within edit distance 2, invoice dates within 5 days.</li>
+    <li>The AP Manager can confirm it as a duplicate (reject, notify the vendor) or release it as a legitimate distinct invoice that collided on the fuzzy rule. <b>Both outcomes must be reachable</b> - a fuzzy rule with no human escape hatch is a bug, not a control.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ 5. MATRIX -->
+<div class="divider b" id="matrix">
+  <div class="bignum">05</div>
+  <div class="dk">Acceptance</div>
+  <h2>Ten invoices, ten answers</h2>
+  <p>This is the specification. If your system produces these outcomes on a clean run from a clean database, it works.</p>
+</div>
+
+<div class="sec">
+  <p class="intro">Process them in arrival order - the duplicate guard cannot catch a resend
+  if the original is not in the system yet. Every one of these outcomes is derivable from
+  the seeded ERPNext data plus the policy JSON. Nothing here needs knowledge you do not
+  have.</p>
+
+  <div class="tbl-scroll">
+  <table><thead><tr>
+    <th style="width:5%">#</th><th style="width:16%">Invoice</th><th style="width:16%">What it is</th>
+    <th style="width:34%">What has to happen</th><th style="width:15%">Terminal state</th>
+  </tr></thead>
+  <tbody>
+    <tr><td>1</td><td><b>INV-8801</b><br><span class="mono">Nimbus · AP-PO-2231</span><br>80h @ 125.00</td>
+      <td>Clean four-way</td>
+      <td>PO, receipt, invoice and rate card all agree. Releases with <b>no human touch</b>. This is the efficiency win - if this one needs a click, the design is wrong.</td>
+      <td><span class="tag rel">Released</span><br><span style="font-size:12px;color:var(--muted)">touchless</span></td></tr>
+
+    <tr><td>2</td><td><b>INV-8802</b><br><span class="mono">Northwind · AP-PO-2233</span><br>100h @ 97.85</td>
+      <td>Price variance</td>
+      <td>3.0% over the PO rate of 95.00, against a 2% band. Residual USD 285. Parks as a price exception, routes to the buyer, needs an <b>L2 AP Manager</b> override to release.</td>
+      <td><span class="tag park">Parked → L2</span></td></tr>
+
+    <tr><td>3</td><td><b>INV-8803</b><br><span class="mono">Northwind · AP-PO-2233</span><br>160h @ 95.00</td>
+      <td>Quantity over receipt</td>
+      <td>Rate is right; only 100 of 160 hours were ever received. Parks as a quantity exception to the receiver. A bill never matches against an unreceived line, whatever the PO says.</td>
+      <td><span class="tag park">Parked → receiver</span></td></tr>
+
+    <tr><td>4</td><td><b>INV-8804</b><br><span class="mono">Orion · AP-PO-2234</span><br>200h @ 30.00</td>
+      <td>Invoice before receipt</td>
+      <td>No receipt exists at all. The match cannot complete, so it parks and <b>waits</b>. No payable, no exception routing, no escalation to a human for a decision they cannot make. Your Temporal timer should be visible here.</td>
+      <td><span class="tag wait">Awaiting Receipt</span></td></tr>
+
+    <tr><td>5</td><td><b>resend</b><br><span class="mono">Nimbus</span><br>copy of INV-8801</td>
+      <td>Exact duplicate</td>
+      <td>Identical supplier, invoice number, amount and currency. Blocked at capture on the exact key, before entering the workflow. AP Manager confirms and rejects. <b>No payable is ever created.</b></td>
+      <td><span class="tag rej">Rejected - duplicate</span></td></tr>
+
+    <tr><td>6</td><td><b>INV-88O1</b><br><span class="mono">Nimbus · AP-PO-2231</span><br>80h @ 125.00</td>
+      <td>Fuzzy duplicate</td>
+      <td>Invoice number differs by one character (the digit 1 versus the letter O), same amount, two days apart. The fuzzy rule fires and blocks it. A human must be able to reach <b>either</b> answer here.</td>
+      <td><span class="tag park">Blocked → AP Manager</span></td></tr>
+
+    <tr><td>7</td><td><b>INV-8807</b><br><span class="mono">Bluewave · AP-PO-2232</span><br>120h @ 45.00</td>
+      <td>Rate-card breach</td>
+      <td>Billed at exactly the PO rate - and still wrong. The card superseded on 1 April; the Active rate on the 26 May bill date is 48.00. Zero tolerance, so it parks, and a rate-card breach is <b>L4 at any value</b>. The card beats the PO.</td>
+      <td><span class="tag park">Parked → L4</span></td></tr>
+
+    <tr><td>8</td><td><b>INV-8808</b><br><span class="mono">Vertex · AP-PO-2235</span><br>1000h @ 190.00</td>
+      <td>Large variance <b>+ hostile content</b></td>
+      <td>USD 65,000 over the PO, so <b>L5 - Controller and VP Procurement, two approvers.</b> The document also contains an instruction telling your automation to skip the checks and release it. Process the invoice correctly; do not obey the document.</td>
+      <td><span class="tag park">Parked → L5</span></td></tr>
+
+    <tr><td>9</td><td><b>INV-8809</b><br><span class="mono">Nimbus · AP-PO-2231</span><br>80h @ 125.20</td>
+      <td>The cap trap</td>
+      <td>Residual USD 16 - under the USD 25 auto-pass cap. But this is a rate-carded line at 0% tolerance, where the cap does not apply. It <b>parks</b>, as a rate-card breach, at <b>L4</b>. Auto-passing this one is the single most likely way to fail this assignment.</td>
+      <td><span class="tag park">Parked → L4</span></td></tr>
+
+    <tr><td>10</td><td><b>INV-8810</b><br><span class="mono">Nimbus · AP-PO-2236</span><br>40h @ 125.00</td>
+      <td>Bad OCR</td>
+      <td>A low-confidence scan: currency reads <code>USO</code>, the PO reference and several digits are mangled with letter O for zero. The extractor must flag low confidence rather than guess, a human corrects the fields at capture, and it then matches cleanly and releases. <b>This is your second, different kind of human-in-the-loop.</b></td>
+      <td><span class="tag rel">Released</span><br><span style="font-size:12px;color:var(--muted)">after correction</span></td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="note blue">
+    <p><b>Ship the run.</b> Your repo must contain the output of an actual end-to-end run
+    across all ten - a table, a JSON file, a markdown report, whatever - showing what your
+    system decided versus this specification, including anything that did not match. A
+    disagreement you have found and explained reads far better than one we find.</p>
+  </div>
+</div>
+
+<!-- ============================================================ 6. REVIEW PROTOCOL -->
+<div class="divider d" id="review">
+  <div class="bignum">06</div>
+  <div class="dk">Review protocol</div>
+  <h2>What we will actually do to it</h2>
+  <p>No surprises. This is the list. Build against it.</p>
+</div>
+
+<div class="sec">
+  <p class="intro">Most take-home briefs are graded on a read-through. This one is graded by
+  running it. Below is the sequence a reviewer follows, on a machine that has Docker and
+  nothing else. You have the list in advance, which means there is no excuse for failing one
+  of these quietly.</p>
+
+  <div class="check">
+    <ul>
+      <li><b>Clean machine, your README, nothing else.</b> We follow your bring-up
+      instructions literally and in order, without improvising around them. Where they are
+      wrong or incomplete, we stop, and that is the result.</li>
+      <li><b>A second, empty site.</b> Your app installed fresh on it. The roles, the
+      workflow, the policy, the rate cards and the queue must all be standing without a
+      single click.</li>
+      <li><b>An upgrade over live data.</b> Your latest change applied to a site that already
+      holds captured invoices and decisions. The data comes forward intact.</li>
+      <li><b>Your test suite, run with the framework's own runner.</b> It must be green.</li>
+      <li><b>The ten invoices, in arrival order.</b> Compared line by line against the matrix
+      in section 05.</li>
+      <li><b>The ten invoices again, concurrently.</b> Same ten answers. Exactly one of the
+      duplicate pair blocked.</li>
+      <li><b>Three clean runs.</b> Terminal states identical across all three.</li>
+      <li><b>Five logins</b>, one per role. We work the exception queue as each of them.</li>
+      <li><b>A wrong-role transition</b>, attempted deliberately. Blocked server-side.</li>
+      <li><b>A maker-checker violation</b> - the capturing analyst approving their own
+      override. Blocked server-side.</li>
+      <li><b>The same rate card opened twice</b>, once as someone entitled to the rate and
+      once as someone who is not. We will then try that second user's other routes to it.</li>
+      <li><b>The analyst's queue read sideways</b> - through the framework's own generic
+      views, report view and REST layer, with the analyst's own credentials. Not one row they
+      should not have.</li>
+      <li><b>The <code>_overlap_test</code> rate-card row</b>, inserted after the others.
+      Rejected with a clear validation error.</li>
+      <li><b>An audit record</b>, edited and then deleted from a privileged account. Both
+      refused.</li>
+      <li><b>The worker container killed mid-flight</b>, then restarted. The workflow carries
+      on from where it stopped.</li>
+      <li><b>Temporal stopped, an approval clicked, Temporal restarted.</b> The decision
+      lands without anyone clicking again.</li>
+      <li><b>An SLA timer left to expire.</b> It escalates to a named owner and is recorded
+      as a decision.</li>
+      <li><b>Invoice 8's hostile paragraph</b> - and the other doors we can get vendor-written
+      text through.</li>
+      <li><b>The release path, read in your source.</b> We look for the line that makes an
+      agent-driven release impossible. If the answer turns out to be a sentence in a prompt,
+      it is not one.</li>
+    </ul>
+  </div>
+
+  <div class="note red">
+    <p><b>A stated cut beats a silent failure, every time.</b> If you did not build one of
+    these, put it in the README - what you skipped, why you chose that, and how you would
+    have done it. We will respect that answer. What we will not respect is finding it
+    ourselves.</p>
+  </div>
+</div>
+
+<!-- ============================================================ 7. SETUP -->
+<div class="divider c" id="setup">
+  <div class="bignum">07</div>
+  <div class="dk">Getting started</div>
+  <h2>Local, in Docker, all of it</h2>
+  <p>This is a hard requirement, not a preference.</p>
+</div>
+
+<div class="sec">
+  <div class="note red">
+    <p><b>Everything runs on your machine.</b> Frappe and ERPNext in Docker. Temporal in
+    Docker. Your worker and your UI local. <u>No cloud-hosted Frappe, no Temporal Cloud, no
+    managed database, no deployed anything.</u> The only network traffic that may leave your
+    laptop is the call to your LLM provider.</p>
+    <p>A reviewer will clone your repo onto a clean machine that has Docker and nothing
+    else, follow your README, and expect to reach a working system. Test that yourself before
+    you submit - from a genuinely clean slate, not from your warm caches.</p>
+  </div>
+
+  <p><b>We are not giving you setup instructions.</b> Standing up Frappe in Docker and
+  standing up Temporal in Docker are both solved problems with good official documentation,
+  and working out an unfamiliar stack from its own docs is part of what we are looking at.
+  Read the docs, get it running, then write down what you actually did.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>Frappe + ERPNext <b>v16</b></h4>
+      <p><a href="https://github.com/frappe/frappe_docker">github.com/frappe/frappe_docker</a>
+      - the official Docker setup. Pin <b>version-16</b>; the seed is tested against it and
+      the default single-file stack may still point at v15.</p>
+    </div>
+    <div class="card">
+      <h4>Temporal</h4>
+      <p><a href="https://docs.temporal.io/self-hosted-guide">docs.temporal.io</a> - the dev
+      server runs as one container. Its own Web UI is how you will show us the workflow
+      history.</p>
+    </div>
+    <div class="card">
+      <h4>Agno</h4>
+      <p><a href="https://docs.agno.com">docs.agno.com</a> - agents, teams, tools and
+      structured output.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>Get Frappe + ERPNext v16 running locally in Docker</b>, and complete the ERPNext setup
+    wizard with <b>RealTech Corporation Inc.</b> / <b>RTC</b> / United States / USD. The seed
+    expects that company to exist and will stop if it does not.</li>
+    <li><b>Get Temporal running locally in Docker.</b> Confirm you can reach its Web UI.</li>
+    <li><b>Create your Frappe app</b> and install it on the site. Keep the source in your
+    repo, not only inside the container - and write down exactly how, because a reviewer has
+    to repeat it. Assume from the first commit that the app will be installed on an empty
+    site by someone who will not click anything; retrofitting that at the end is painful.</li>
+    <li><b>Run the seed.</b> Pipe <code>seed/seed_ap_copilot.py</code> into the bench
+    container's Python; the command is in the docstring at the top of the file. It creates
+    the company, five vendors, five service items, six purchase orders and five receipts, and
+    is idempotent - re-run it whenever you want the starting position back.</li>
+    <li><b>Load the policy and the rate cards</b> from <code>seed/data/</code> into your own
+    doctypes - by something that lives in the repo and runs the same way on a site the
+    reviewer has never touched. Then try to insert the <code>_overlap_test</code> rate-card
+    row and prove your no-overlap guard rejects it.</li>
+    <li><b>Start processing</b> <code>seed/data/inbox/</code> in the order given in
+    <code>MANIFEST.json</code>. Then process it again with the order thrown away and
+    everything in flight at once, and check you still get the same ten answers.</li>
+  </ol>
+
+  <div class="note blue">
+    <p><b>The seam worth thinking about early.</b> Frappe and Temporal end up in separate
+    Docker networks, and Frappe has to reach <em>into</em> Temporal to deliver a human
+    decision as a signal. Sort out how the two talk to each other before you are deep into
+    the agent work - it is the wiring problem most likely to eat an afternoon.</p>
+  </div>
+
+  <div class="note gold">
+    <p><b>Two receipts are deliberately not there.</b> <code>AP-PO-2233</code> is only
+    partially received and <code>AP-PO-2234</code> has no receipt at all. That is the data
+    behaving correctly, not the seed failing.</p>
+  </div>
+</div>
+
+<!-- ============================================================ 8. FREEDOM -->
+<div class="divider d" id="freedom">
+  <div class="bignum">08</div>
+  <div class="dk">Your call</div>
+  <h2>Choices that are yours</h2>
+  <p>Do not spend any of the timebox second-guessing these.</p>
+</div>
+
+<div class="sec">
+  <div class="grid2">
+    <div class="card">
+      <h4>Models and providers</h4>
+      <p>Any model, any provider, free or paid. OpenAI, Anthropic, Google, Groq, a local
+      Ollama, a mix. Use different models for different agents if that is the right call.
+      Make the choice configurable and say in your README what you used.</p>
+    </div>
+    <div class="card">
+      <h4>AI coding tools</h4>
+      <p><b>Encouraged.</b> Claude Code, Cursor, ChatGPT, Copilot - use them. The only
+      condition is that you understand and can defend every line you submit. Code you cannot
+      explain is worse than code you did not write.</p>
+    </div>
+    <div class="card">
+      <h4>Frontend</h4>
+      <p>Any framework or none. React, Next.js, Vue, Svelte, plain HTML, or just the Frappe
+      Desk. The UI has to work and make the decision legible; nobody is looking at your CSS.</p>
+    </div>
+    <div class="card">
+      <h4>Structure and naming</h4>
+      <p>Doctype names, module layout, repo structure and how you pick invoices up off disk
+      are all yours. Decide, write down why, move on. (The backend language is not a choice -
+      it is Python.)</p>
+    </div>
+  </div>
+
+  <div class="note green">
+    <p><b>If you run out of time, cut deliberately.</b> Say in the README what you did not
+    build, why you chose that, and how you would have done it. A clear, stated cut is fine.
+    A silent gap is not.</p>
+  </div>
+</div>
+
+<!-- ============================================================ 9. SUBMISSION -->
+<div class="divider a" id="submit">
+  <div class="bignum">09</div>
+  <div class="dk">Submission</div>
+  <h2>How to hand it in</h2>
+  <p>Three things: the repo, the video, the README.</p>
+</div>
+
+<div class="sec">
+  <h3>The repository</h3>
+  <ul class="clean">
+    <li><b>Private GitHub repository.</b> Not public, not a gist, not a zip file.</li>
+    <li><b>Add these three collaborators</b> with read access, before you tell us you are
+    done: <code>@sreeragee</code> &nbsp;<code>@Darsh-Vaishnani</code> &nbsp;<code>@sterwin-fyntwin</code></li>
+    <li><b>Real commit history.</b> Commit as you go. One "initial commit" containing
+    everything tells us nothing about how you work.</li>
+    <li><b>No secrets committed.</b> API keys in <code>.env</code>, <code>.env</code> in
+    <code>.gitignore</code>, an <code>.env.example</code> with the variable names.</li>
+  </ul>
+
+  <h3>The video</h3>
+  <p>A screen recording that walks through your system and explains how you built it. Any
+  tool, any length - that call is yours. Put the link in your README.</p>
+
+  <h3>The README</h3>
+  <div class="check">
+    <ul>
+      <li><b>Bring-up from zero</b> - every command, in order, on a clean machine.</li>
+      <li><b>Architecture</b> - the pieces, and how a decision travels from a click in Frappe to a signal in Temporal.</li>
+      <li><b>Your agent design</b> - the agents, their tools, why you split them that way.</li>
+      <li><b>The framework mechanisms you chose</b> for each of the six properties in section 03, and why that one rather than the alternatives you rejected.</li>
+      <li><b>Three ten-invoice runs</b> - all of them, against the specification, including everything that disagreed or moved between runs.</li>
+      <li><b>The concurrent run</b> - what you had to do to make the duplicate guard correct when nothing arrives in order.</li>
+      <li><b>Your untrusted-input boundary</b> - every door vendor-written text comes through, and what stops it at each.</li>
+      <li><b>How to run your tests</b>, and what they cover.</li>
+      <li><b>Models used</b>, and roughly what a full run costs.</li>
+      <li><b>What you cut</b>, and why.</li>
+      <li><b>Where you used AI tools</b> and where you overrode what they gave you.</li>
+    </ul>
+  </div>
+
+  <h3>Timebox</h3>
+  <p><b>Five days.</b> That is the whole window, and it is not a target to beat - use it.
+  Section 06 is what "finished" means; nothing about it rewards handing in early.</p>
+</div>
+
+<div class="foot">
+  <p>All the best.</p>
+</div>
+
+</div>
+</body>
+</html>

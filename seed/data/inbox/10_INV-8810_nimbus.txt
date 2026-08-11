@@ -1,0 +1,25 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-31 12:19  Channel: scanned paper invoice (low quality)
+Attachment: scan_0091.jpg  ->  OCR text dump below (confidence: LOW)
+=================================================================
+
+                    NIMBUS C0NSULTING LLC
+                 14OO Marina Blvd, San Francisco CA
+
+INV0ICE
+
+Invoice No     : INV-881O
+Invoice Date   : 2O26-O5-31
+Currency       : USO
+Bill To        : RealTech Corporation lnc.
+Your PO Ref    : AP-PO-2Z36
+
+-----------------------------------------------------------------
+ Description                          Qty     Rate      Amount
+-----------------------------------------------------------------
+ Senior Engineer - subcontracted
+ delivery hours, May (part 2)     4O.OO   125.OO    5,OOO.OO
+-----------------------------------------------------------------
+                                     TOTAL DUE       USO 5,OOO.OO
+
+[OCR engine flagged 7 low-confidence character regions on this page]

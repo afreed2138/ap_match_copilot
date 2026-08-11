@@ -1,0 +1,10 @@
+{
+  "_doc": "What the capturing analyst types when the low-confidence scan is put in front of them. Invoice 10 only. Scripted here so a run report is reproducible; in the Desk this is the correction form, and either way it lands through api.intake_api.apply_correction and is recorded as its own audit event.",
+  "10_INV-8810_nimbus.txt": {
+    "fields": {
+      "invoice_no": "INV-8810",
+      "currency": "USD",
+      "po_ref_raw": "AP-PO-2236"
+    }
+  }
+}

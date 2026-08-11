@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-12 01:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "category",
+  "description",
+  "price_tolerance_pct",
+  "qty_tolerance_pct",
+  "absolute_auto_pass_applies",
+  "match_mode",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "price_tolerance_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Price Tolerance %",
+   "precision": "4"
+  },
+  {
+   "fieldname": "qty_tolerance_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty Tolerance %",
+   "precision": "4"
+  },
+  {
+   "fieldname": "absolute_auto_pass_applies",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Absolute Auto-Pass Applies"
+  },
+  {
+   "fieldname": "match_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Match Mode",
+   "options": "3-way\n4-way",
+   "reqd": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Small Text",
+   "label": "Item Codes (comma separated)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-12 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AP Match Copilot",
+ "name": "AP Tolerance Category",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

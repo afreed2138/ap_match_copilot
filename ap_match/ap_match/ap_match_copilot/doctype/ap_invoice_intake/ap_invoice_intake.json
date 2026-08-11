@@ -1,0 +1,492 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-12 01:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "supplier",
+  "invoice_no",
+  "invoice_date",
+  "currency",
+  "invoice_total",
+  "cb1",
+  "purchase_order",
+  "match_mode",
+  "workflow_state",
+  "captured_by",
+  "sec_src",
+  "source_file",
+  "source_channel",
+  "supplier_name_raw",
+  "po_ref_raw",
+  "capture_confidence",
+  "low_confidence_fields",
+  "raw_text",
+  "original_capture_json",
+  "was_corrected",
+  "sec_lines",
+  "lines",
+  "sec_match",
+  "match_outcome",
+  "exception_type",
+  "resolution_mode",
+  "required_level",
+  "exception_owner_role",
+  "cb2",
+  "price_residual",
+  "qty_residual",
+  "residual_variance",
+  "sec_dup",
+  "exact_key_hash",
+  "duplicate_of",
+  "duplicate_rule",
+  "sec_appr",
+  "first_approver",
+  "first_approver_role",
+  "second_approver",
+  "second_approver_role",
+  "sec_agent",
+  "adjudicator_classification",
+  "adjudicator_rationale",
+  "exception_notice",
+  "vendor_email_draft",
+  "agent_reconciled",
+  "sec_temporal",
+  "temporal_workflow_id",
+  "temporal_run_id",
+  "sla_due_at",
+  "escalation_count"
+ ],
+ "fields": [
+  {
+   "default": "AP-INV-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "AP-INV-.#####"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Invoice No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Invoice Date"
+  },
+  {
+   "default": "USD",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "invoice_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Invoice Total"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "match_mode",
+   "fieldtype": "Data",
+   "label": "Match Mode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "read_only": 1
+  },
+  {
+   "fieldname": "captured_by",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Captured By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_src",
+   "fieldtype": "Section Break",
+   "label": "Source (as received - untrusted)"
+  },
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Data",
+   "label": "Source File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_channel",
+   "fieldtype": "Data",
+   "label": "Channel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_name_raw",
+   "fieldtype": "Data",
+   "label": "Supplier Name (as printed)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "po_ref_raw",
+   "fieldtype": "Data",
+   "label": "PO Ref (as printed)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capture_confidence",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Capture Confidence",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "low_confidence_fields",
+   "fieldtype": "Small Text",
+   "label": "Low Confidence Fields",
+   "read_only": 1
+  },
+  {
+   "fieldname": "raw_text",
+   "fieldtype": "Long Text",
+   "label": "Raw OCR Text",
+   "read_only": 1
+  },
+  {
+   "description": "What the vendor actually sent, frozen at capture. Corrections never overwrite this.",
+   "fieldname": "original_capture_json",
+   "fieldtype": "Long Text",
+   "label": "Original Capture (immutable)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "was_corrected",
+   "fieldtype": "Check",
+   "label": "Was Corrected At Capture",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_lines",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "AP Invoice Intake Line"
+  },
+  {
+   "fieldname": "sec_match",
+   "fieldtype": "Section Break",
+   "label": "Match Outcome"
+  },
+  {
+   "fieldname": "match_outcome",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Match Outcome",
+   "options": "\nPending\nMatched\nException\nBlocked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_type",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Exception Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_mode",
+   "fieldtype": "Select",
+   "label": "Resolution Mode",
+   "options": "\nre_match\noverride\nwait",
+   "read_only": 1
+  },
+  {
+   "fieldname": "required_level",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Required Approval Level",
+   "options": "\nL1\nL2\nL3\nL4\nL5",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_owner_role",
+   "fieldtype": "Data",
+   "label": "Exception Owner Role",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "price_residual",
+   "fieldtype": "Currency",
+   "label": "Price Residual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_residual",
+   "fieldtype": "Currency",
+   "label": "Qty Residual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "residual_variance",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Residual Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_dup",
+   "fieldtype": "Section Break",
+   "label": "Duplicate Guard"
+  },
+  {
+   "fieldname": "exact_key_hash",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Exact Key Hash",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "duplicate_of",
+   "fieldtype": "Link",
+   "label": "Duplicate Of",
+   "options": "AP Invoice Intake",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duplicate_rule",
+   "fieldtype": "Select",
+   "label": "Duplicate Rule",
+   "options": "\nexact\nfuzzy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_appr",
+   "fieldtype": "Section Break",
+   "label": "Approvals"
+  },
+  {
+   "fieldname": "first_approver",
+   "fieldtype": "Link",
+   "label": "First Approver",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_approver_role",
+   "fieldtype": "Data",
+   "label": "First Approver Role",
+   "read_only": 1
+  },
+  {
+   "fieldname": "second_approver",
+   "fieldtype": "Link",
+   "label": "Second Approver",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "second_approver_role",
+   "fieldtype": "Data",
+   "label": "Second Approver Role",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_agent",
+   "fieldtype": "Section Break",
+   "label": "Agent Output"
+  },
+  {
+   "fieldname": "adjudicator_classification",
+   "fieldtype": "Data",
+   "label": "Adjudicator Classification",
+   "read_only": 1
+  },
+  {
+   "fieldname": "adjudicator_rationale",
+   "fieldtype": "Text",
+   "label": "Adjudicator Rationale",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_notice",
+   "fieldtype": "Text",
+   "label": "Exception Notice (draft)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vendor_email_draft",
+   "fieldtype": "Text",
+   "label": "Vendor Email (draft)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent_reconciled",
+   "fieldtype": "Check",
+   "label": "Agent Numbers Reconciled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_temporal",
+   "fieldtype": "Section Break",
+   "label": "Orchestration"
+  },
+  {
+   "fieldname": "temporal_workflow_id",
+   "fieldtype": "Data",
+   "label": "Temporal Workflow ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "temporal_run_id",
+   "fieldtype": "Data",
+   "label": "Temporal Run ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sla_due_at",
+   "fieldtype": "Datetime",
+   "label": "SLA Due At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalation_count",
+   "fieldtype": "Int",
+   "label": "Escalation Count",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-08-12 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AP Match Copilot",
+ "name": "AP Invoice Intake",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AP Analyst",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AP Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "VP Procurement",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Controller",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "invoice_no",
+ "track_changes": 1
+}

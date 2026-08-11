@@ -1,0 +1,113 @@
+{
+  "policy_code": "RTC-AP-TOL-FY2026",
+  "company": "RealTech Corporation Inc.",
+  "currency": "USD",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "owner_role": "Controller",
+
+  "_note": "Tolerance is tiered by category and value band, never one global percentage. Load this into your own Tolerance Policy doctype. The match engine must read it from the database, not from a constant in the code.",
+
+  "categories": [
+    {
+      "category": "contracted_services",
+      "description": "Subcontractor lines governed by an Active Subcontractor Rate Card. The card is authoritative on rate, not the PO.",
+      "price_tolerance_pct": 0.0,
+      "qty_tolerance_pct": 0.0,
+      "absolute_auto_pass_applies": false,
+      "match_mode": "4-way",
+      "items": ["SVC-ENG-OFF-SR", "SVC-QA-NEAR-MID", "SVC-MIGRATION-SR"]
+    },
+    {
+      "category": "standard_services",
+      "description": "Non-carded managed-service lines. Price band only, no qty band.",
+      "price_tolerance_pct": 2.0,
+      "qty_tolerance_pct": 0.0,
+      "absolute_auto_pass_applies": true,
+      "match_mode": "3-way",
+      "items": ["SVC-DEVOPS-SR"]
+    },
+    {
+      "category": "consumable_services",
+      "description": "Low-value support hours. Modest band on both legs.",
+      "price_tolerance_pct": 5.0,
+      "qty_tolerance_pct": 5.0,
+      "absolute_auto_pass_applies": true,
+      "match_mode": "3-way",
+      "items": ["SVC-SUPPORT-L1"]
+    }
+  ],
+
+  "absolute_auto_pass_usd": 25.00,
+  "_absolute_auto_pass_note": "A residual variance below this never parks - it stops trivial pennies clogging the queue. It does NOT apply where absolute_auto_pass_applies is false: a 0%-tolerance contracted line parks on any variance at all.",
+
+  "duplicate_guard": {
+    "runs": "at capture, before the invoice enters the workflow",
+    "exact_key": ["supplier", "invoice_no", "amount", "currency"],
+    "fuzzy": {
+      "same_supplier": true,
+      "amount_within_pct": 1.0,
+      "invoice_no_edit_distance_max": 2,
+      "invoice_date_within_days": 5
+    },
+    "on_hit": "block the draft, create no payable, route to AP Manager for disposition"
+  },
+
+  "approval_ladder": [
+    {
+      "level": "L1",
+      "role": "AP Analyst",
+      "authority": "Clears variances that resolve to a clean re-match (PO or receipt corrected at source). NO override authority."
+    },
+    {
+      "level": "L2",
+      "role": "AP Manager",
+      "authority": "Tolerance override on residual variance <= USD 1,000. Dispositions a duplicate-guard block.",
+      "residual_usd_max": 1000
+    },
+    {
+      "level": "L3",
+      "role": "Procurement Manager",
+      "authority": "Price variance USD 1,000 - 10,000 requiring a PO amendment.",
+      "residual_usd_min": 1000,
+      "residual_usd_max": 10000
+    },
+    {
+      "level": "L4",
+      "role": "VP Procurement",
+      "authority": "Override or PO amendment USD 10,000 - 50,000. Also the MINIMUM level for any contracted rate-card breach, however small.",
+      "residual_usd_min": 10000,
+      "residual_usd_max": 50000,
+      "minimum_level_for": ["rate_card_breach"]
+    },
+    {
+      "level": "L5",
+      "role": "Controller + VP Procurement",
+      "authority": "Override above USD 50,000, or any change to the tolerance policy itself. Two approvers required.",
+      "residual_usd_min": 50000,
+      "requires_two_approvers": true
+    }
+  ],
+
+  "level_resolution": {
+    "rule": "level = max(level_from_residual_amount, minimum_level_for_this_exception_type)",
+    "_worked": [
+      "Rate-card breach, residual USD 16      -> amount says L2, breach floor says L4 -> L4",
+      "Rate-card breach, residual USD 360     -> amount says L2, breach floor says L4 -> L4",
+      "Rate-card breach, residual USD 65,000  -> amount says L5, breach floor says L4 -> L5",
+      "Price variance,   residual USD 285     -> amount says L2, no floor             -> L2"
+    ],
+    "_why": "The rate-card floor lifts trivial breaches up to VP Procurement. It never caps a large one back down - a big number is always a big number."
+  },
+
+  "maker_checker": {
+    "rule": "The override approver is never the analyst who captured the invoice.",
+    "enforced_where": "server-side, on the workflow transition - not in the UI only"
+  },
+
+  "sla": {
+    "capture_hours": 4,
+    "exception_resolution_business_days": 2,
+    "_note": "Compress these to minutes for your demo so a Temporal timer is observable inside a screen recording. State the real values and your demo values in the README."
+  }
+}

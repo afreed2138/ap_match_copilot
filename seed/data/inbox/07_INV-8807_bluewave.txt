@@ -1,0 +1,22 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-29 07:11  Channel: ap-inbox@realtech.example
+Attachment: bluewave_8807.pdf  ->  OCR text dump below
+=================================================================
+
+  BLUEWAVE INFOTECH PVT LTD
+  Prestige Tech Park, Bengaluru 560103, India
+  GSTIN 29AACCB1234F1Z5
+
+  Tax Invoice No : INV-8807
+  Invoice Date   : 2026-05-26
+  Currency       : USD
+  Buyer          : RealTech Corporation Inc.
+  Buyer PO       : AP-PO-2232
+
+  Sr  Description                         Qty      Rate      Value
+  1   QA Analyst (Mid) - offshore test
+      execution, May cycle           120.00     45.00   5,400.00
+
+                                     Invoice value  USD 5,400.00
+
+  Billed at the rate stated on your purchase order.

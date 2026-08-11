@@ -1,0 +1,19 @@
+=== AP CAPTURE INBOX ============================================
+Received: 2026-05-26 11:02  Channel: supplier portal upload
+Attachment: NW-Aug-8802.pdf  ->  OCR text dump below
+=================================================================
+
+  NORTHWIND MANAGED SERVICES        Invoice # INV-8802
+  221 Wacker Drive, Chicago IL      Date      2026-05-26
+                                    Currency  USD
+  Customer : RealTech Corporation Inc.
+  PO       : AP-PO-2233
+
+  Line 1  DevOps Engineer - managed service block, May
+          Hours 100.00  @  97.85 / hr            9,785.00
+
+          Invoice total                      USD 9,785.00
+
+  Note from account manager: our FY26 rate schedule moved from
+  95.00 to 97.85 effective 1 May. New MSA rider is with your
+  procurement team.

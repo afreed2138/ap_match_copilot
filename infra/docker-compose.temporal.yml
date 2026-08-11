@@ -1,0 +1,14 @@
+# Temporal dev server: one container, in-memory storage, Web UI on :8233.
+services:
+  temporal:
+    image: temporalio/temporal:latest
+    container_name: ap-temporal
+    command: server start-dev --ip 0.0.0.0 --ui-ip 0.0.0.0 --ui-port 8233 --log-level warn
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "localhost:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
