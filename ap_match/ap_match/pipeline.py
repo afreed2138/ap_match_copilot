@@ -27,6 +27,7 @@ def run_match(intake_name, actor="Administrator"):
 	if doc.workflow_state == "Draft":
 		doc.workflow_state = "Matching"
 		doc.flags.ignore_permissions = True
+		doc.flags.ap_system_transition = True
 		doc.save(ignore_permissions=True)
 
 	match_invoice(doc)
@@ -35,6 +36,7 @@ def run_match(intake_name, actor="Administrator"):
 	# condition against the document as it was before this save, so the outcome the
 	# condition tests has to already be committed when the state actually moves.
 	doc.flags.ignore_permissions = True
+	doc.flags.ap_system_transition = True
 	doc.save(ignore_permissions=True)
 
 	if doc.match_outcome == "Matched":
@@ -48,6 +50,7 @@ def run_match(intake_name, actor="Administrator"):
 
 	doc.workflow_state = next_state
 	doc.flags.ignore_permissions = True
+	doc.flags.ap_system_transition = True
 	doc.save(ignore_permissions=True)
 
 	record(

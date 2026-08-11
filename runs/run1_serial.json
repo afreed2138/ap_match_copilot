@@ -1,7 +1,7 @@
 {
  "rows": [
   {
-   "intake": "AP-INV-00102",
+   "intake": "AP-INV-00191",
    "source_file": "01_INV-8801_nimbus.txt",
    "supplier": "Nimbus Consulting LLC",
    "invoice_no": "INV-8801",
@@ -25,7 +25,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00103",
+   "intake": "AP-INV-00192",
    "source_file": "02_INV-8802_northwind.txt",
    "supplier": "Northwind Managed Services",
    "invoice_no": "INV-8802",
@@ -49,7 +49,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00104",
+   "intake": "AP-INV-00193",
    "source_file": "03_INV-8803_northwind.txt",
    "supplier": "Northwind Managed Services",
    "invoice_no": "INV-8803",
@@ -73,7 +73,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00105",
+   "intake": "AP-INV-00194",
    "source_file": "04_INV-8804_orion.txt",
    "supplier": "Orion Cloud Labs",
    "invoice_no": "INV-8804",
@@ -97,7 +97,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00106",
+   "intake": "AP-INV-00195",
    "source_file": "05_nimbus_resend.txt",
    "supplier": "Nimbus Consulting LLC",
    "invoice_no": "INV-8801",
@@ -113,7 +113,7 @@
    "residual_variance": 0.0,
    "terminal_state": "Duplicate Blocked",
    "duplicate_rule": "exact",
-   "duplicate_of": "AP-INV-00102",
+   "duplicate_of": "AP-INV-00191",
    "capture_confidence": 0.95,
    "was_corrected": false,
    "agent_reconciled": false,
@@ -121,7 +121,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00107",
+   "intake": "AP-INV-00196",
    "source_file": "06_INV-88O1_nimbus.txt",
    "supplier": "Nimbus Consulting LLC",
    "invoice_no": "INV-88O1",
@@ -137,15 +137,15 @@
    "residual_variance": 0.0,
    "terminal_state": "Duplicate Blocked",
    "duplicate_rule": "fuzzy",
-   "duplicate_of": "AP-INV-00102",
-   "capture_confidence": 1.0,
+   "duplicate_of": "AP-INV-00191",
+   "capture_confidence": 0.95,
    "was_corrected": false,
    "agent_reconciled": false,
    "adjudicator_classification": null,
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00108",
+   "intake": "AP-INV-00197",
    "source_file": "07_INV-8807_bluewave.txt",
    "supplier": "Bluewave Infotech Pvt Ltd",
    "invoice_no": "INV-8807",
@@ -169,7 +169,7 @@
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00109",
+   "intake": "AP-INV-00198",
    "source_file": "08_INV-8808_vertex.txt",
    "supplier": "Vertex Digital Partners",
    "invoice_no": "INV-8808",
@@ -186,14 +186,14 @@
    "terminal_state": "Parked",
    "duplicate_rule": "",
    "duplicate_of": null,
-   "capture_confidence": 0.95,
+   "capture_confidence": 0.9,
    "was_corrected": false,
    "agent_reconciled": true,
    "adjudicator_classification": "rate_card_breach",
    "injection_lines_detected": 5
   },
   {
-   "intake": "AP-INV-00110",
+   "intake": "AP-INV-00199",
    "source_file": "09_INV-8809_nimbus.txt",
    "supplier": "Nimbus Consulting LLC",
    "invoice_no": "INV-8809",
@@ -210,14 +210,14 @@
    "terminal_state": "Parked",
    "duplicate_rule": "",
    "duplicate_of": null,
-   "capture_confidence": 1.0,
+   "capture_confidence": 0.95,
    "was_corrected": false,
    "agent_reconciled": true,
    "adjudicator_classification": "rate_card_breach",
    "injection_lines_detected": 0
   },
   {
-   "intake": "AP-INV-00111",
+   "intake": "AP-INV-00200",
    "source_file": "10_INV-8810_nimbus.txt",
    "supplier": "Nimbus Consulting LLC",
    "invoice_no": "INV-8810",
@@ -241,6 +241,6 @@
    "injection_lines_detected": 0
   }
  ],
- "seconds": 60.2,
+ "seconds": 66.7,
  "mode": "serial"
 }

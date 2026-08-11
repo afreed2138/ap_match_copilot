@@ -208,6 +208,7 @@ def capture(extracted: dict, *, source_file, source_channel, raw_text, user=None
 		          else "Needs Correction" if needs_correction else None)
 		if target:
 			doc.workflow_state = target
+			doc.flags.ap_system_transition = True
 			doc.save(ignore_permissions=True)
 
 		# Commit before the lock is released. Otherwise the next capture for this
@@ -245,6 +246,7 @@ def _recapture_as_blocked(doc, key_hash, user):
 	doc.workflow_state = "Draft"
 	doc.insert(ignore_permissions=True)
 	doc.workflow_state = "Duplicate Blocked"
+	doc.flags.ap_system_transition = True
 	doc.save(ignore_permissions=True)
 	record(
 		intake=doc.name, event_type="captured", actor_type="system", actor=user,

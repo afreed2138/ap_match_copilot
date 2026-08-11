@@ -55,13 +55,15 @@ class APInvoiceIntake(Document):
 		to_state = self.workflow_state
 		user = frappe.session.user
 
-		if to_state in ("Released",):
-			# Single choke point. No agent, prompt or tool reaches this.
-			release_engine.assert_release_allowed(self, user)
-
+		# Record this approval first, so the release gate below sees the signature that
+		# this very transition is adding rather than only the ones already stored.
 		if _is_override_transition(from_state, to_state):
 			self.validate_maker_checker(user)
 			self.record_approver(user)
+
+		if to_state in ("Released",):
+			# Single choke point. No agent, prompt or tool reaches this.
+			release_engine.assert_release_allowed(self, user)
 
 	def validate_maker_checker(self, user):
 		"""The approver is never the analyst who captured the invoice."""
@@ -123,10 +125,15 @@ def on_workflow_state_change(doc, method=None):
 
 	from ap_match.temporal_bridge.outbox import enqueue_signal
 
+	# Engine-driven moves (capture, match) are made by the workflow itself; signalling
+	# them back would deliver to an execution that is not waiting and leave the rows
+	# retrying forever. Only a human decision is worth a signal.
+	system_driven = bool(doc.flags.get("ap_system_transition"))
+
 	record(
 		intake=doc.name,
 		event_type="workflow_transition",
-		actor_type="human",
+		actor_type="system" if system_driven else "human",
 		actor=frappe.session.user,
 		actor_role=doc.second_approver_role or doc.first_approver_role,
 		from_state=before.workflow_state,
@@ -137,6 +144,9 @@ def on_workflow_state_change(doc, method=None):
 		rationale=f"Transition {before.workflow_state} -> {doc.workflow_state}",
 		shown_to_actor=doc.exception_notice,
 	)
+
+	if system_driven:
+		return
 
 	# Never call Temporal inline - the click returns without waiting on it.
 	enqueue_signal(
