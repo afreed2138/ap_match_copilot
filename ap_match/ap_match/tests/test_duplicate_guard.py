@@ -86,3 +86,34 @@ class TestEditDistance(IntegrationTestCase):
 
 	def test_identical_is_zero(self):
 		self.assertEqual(edit_distance("INV-8801", "inv-8801"), 0)
+
+
+class TestLineAmountIsDerived(IntegrationTestCase):
+	"""Line amount is qty x rate, enforced server-side rather than by the grid script.
+
+	The client script keeps the form live while a human types, but REST, a data import
+	and the capture pipeline never run it - so the rule has to hold without a browser.
+	"""
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+		frappe.db.delete("AP Invoice Intake")
+		frappe.db.commit()
+
+	def test_wrong_amount_is_recomputed_on_save(self):
+		doc, _ = capture_one(invoice_no="INV-AMT-1", qty=7, rate=11)
+		doc.lines[0].amount = 99999
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.lines[0].amount, 77)
+
+	def test_missing_amount_is_filled_in(self):
+		doc, _ = capture_one(invoice_no="INV-AMT-2", qty=80, rate=125)
+		doc.lines[0].amount = 0
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.lines[0].amount, 10000)
+
+	def test_amount_follows_an_edited_qty(self):
+		doc, _ = capture_one(invoice_no="INV-AMT-3", qty=80, rate=125)
+		doc.lines[0].qty = 40
+		doc.save(ignore_permissions=True)
+		self.assertEqual(doc.lines[0].amount, 5000)

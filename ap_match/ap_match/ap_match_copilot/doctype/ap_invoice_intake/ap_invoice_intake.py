@@ -3,6 +3,7 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import flt
 
 from ap_match.ap_match_copilot.doctype.ap_decision_log.ap_decision_log import record
 from ap_match.engine import release as release_engine
@@ -36,9 +37,24 @@ class APInvoiceIntake(Document):
 		}
 
 	def validate(self):
+		self.compute_line_amounts()
 		self.validate_immutable_original()
 		if self.has_value_changed("workflow_state"):
 			self.validate_transition()
+
+	def compute_line_amounts(self):
+		"""Line amount is derived from qty x rate, server-side.
+
+		The grid script keeps the form live while someone types, but a browser is only
+		one of the ways a row gets written - REST, a data import and the capture pipeline
+		never run it. Deriving here means the stored amount agrees with the quantity and
+		rate on every route. What the vendor originally printed is not lost; it stays in
+		original_capture_json.
+		"""
+		for line in self.lines or []:
+			derived = flt(flt(line.qty) * flt(line.rate), line.precision("amount"))
+			if flt(line.amount, line.precision("amount")) != derived:
+				line.amount = derived
 
 	def validate_immutable_original(self):
 		"""The original capture snapshot is written once and never rewritten."""
